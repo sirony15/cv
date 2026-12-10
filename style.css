@@ -189,8 +189,8 @@ a:focus-visible {
 
 .contact-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, max-content));
-  gap: 12px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(145px, max-content));
+  gap: 12px 24px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
@@ -334,9 +334,8 @@ a:focus-visible {
 }
 
 .exp-item {
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
-  break-inside: avoid;
 }
 
 .exp-item:first-child {
@@ -351,26 +350,40 @@ a:focus-visible {
 .exp-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 4px 16px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  break-after: avoid;
 }
 
-.exp-title-group {
+.exp-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exp-company {
   font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+  line-height: 1.35;
+}
+
+.exp-role {
+  font-size: 13.75px;
+  font-weight: 600;
+  color: var(--navy);
   line-height: 1.4;
 }
 
-.exp-role-sub {
-  font-weight: 600;
-  color: var(--navy);
-}
-
 .exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
@@ -378,11 +391,16 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+.exp-loc {
+  font-weight: 500;
+  color: var(--zh-ink);
+}
+
 .exp-bullets {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .exp-bullets li {
@@ -657,7 +675,11 @@ body.mode-zh .cv-headline .zh-line {
     gap: 12px 16px;
   }
 
-  .exp-meta,
+  .exp-meta {
+    align-items: flex-start;
+    white-space: normal;
+  }
+
   .edu-school {
     white-space: normal;
   }
