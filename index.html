@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="mode-both">
   <div class="toolbar" role="region" aria-label="Document Controls">
     <div class="toolbar-inner">
       <div class="segmented" role="group" aria-label="Language Mode">
-        <button type="button" class="lang-btn active" id="btn-both" onclick="setMode('both')">Bilingual / 中英双语</button>
-        <button type="button" class="lang-btn" id="btn-en" onclick="setMode('en')">English</button>
-        <button type="button" class="lang-btn" id="btn-zh" onclick="setMode('zh')">中文</button>
+        <button type="button" class="lang-btn active" id="btn-both">Bilingual / 中英双语</button>
+        <button type="button" class="lang-btn" id="btn-en">English</button>
+        <button type="button" class="lang-btn" id="btn-zh">中文</button>
       </div>
 
-      <button type="button" class="btn-download" id="btn-download" onclick="window.print()" aria-label="Download PDF" title="Download PDF">
+      <button type="button" class="btn-download" id="btn-download" aria-label="Download PDF" title="Download PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
@@ -56,7 +56,7 @@
               <span class="both-only">WeChat / 微信</span>
             </span>
             <span class="contact-value">
-              <button type="button" class="copy-btn" id="wechat-copy-btn" onclick="copyWeChat()" aria-label="Copy WeChat ID SIRONYBD" title="Copy WeChat ID">
+              <button type="button" class="copy-btn" id="wechat-copy-btn" aria-label="Copy WeChat ID SIRONYBD" title="Copy WeChat ID">
                 <span>SIRONYBD</span>
                 <svg id="wechat-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -406,72 +406,6 @@
     </article>
   </div>
 
-  <script>
-    function setMode(mode) {
-      document.body.className = "mode-" + mode;
-      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
-
-      const titles = {
-        both: "Shahidul Islam（晏桁） — Bilingual CV / 个人简历",
-        en: "Shahidul Islam — Executive CV",
-        zh: "晏桁 (Shahidul Islam) — 个人简历"
-      };
-      document.title = titles[mode] || titles.both;
-
-      const downloadBtn = document.getElementById("btn-download");
-      const downloadLabel = mode === "zh" ? "下载 PDF" : "Download PDF";
-      downloadBtn.setAttribute("aria-label", downloadLabel);
-      downloadBtn.setAttribute("title", downloadLabel);
-
-      document.getElementById("btn-both").classList.toggle("active", mode === "both");
-      document.getElementById("btn-en").classList.toggle("active", mode === "en");
-      document.getElementById("btn-zh").classList.toggle("active", mode === "zh");
-    }
-
-    let copyTimer = null;
-
-    function copyWeChat() {
-      const wechatId = "SIRONYBD";
-      const feedback = document.getElementById("wechat-copy-feedback");
-      const copyIcon = document.getElementById("wechat-copy-icon");
-
-      const showCopiedState = () => {
-        if (copyTimer) {
-          clearTimeout(copyTimer);
-        }
-        copyIcon.setAttribute("hidden", "");
-        feedback.removeAttribute("hidden");
-        copyTimer = setTimeout(() => {
-          feedback.setAttribute("hidden", "");
-          copyIcon.removeAttribute("hidden");
-        }, 1800);
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(wechatId).then(showCopiedState).catch(() => {
-          fallbackCopyText(wechatId, showCopiedState);
-        });
-      } else {
-        fallbackCopyText(wechatId, showCopiedState);
-      }
-    }
-
-    function fallbackCopyText(text, onSuccess) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        if (document.execCommand("copy")) {
-          onSuccess();
-        }
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
