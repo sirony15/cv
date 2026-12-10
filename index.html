@@ -1,504 +1,476 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shahidul Islam（晏桁） — Bilingual CV / 个人简历</title>
-<style>
-  :root {
-    --navy: #0f294a;
-    --blue: #1d4ed8;
-    --slate: #334155;
-    --muted: #64748b;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --border: #e2e8f0;
-    --accent-bg: #eff6ff;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    background: var(--bg);
-    color: var(--slate);
-    line-height: 1.55;
-    padding: 16px;
-  }
-
-  .cv-wrapper {
-    max-width: 920px;
-    margin: 0 auto;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 6px 24px rgba(15, 41, 74, 0.06);
-    overflow: hidden;
-  }
-
-  /* Controls Bar */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 24px;
-    background: #f1f5f9;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .lang-group {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .btn:hover {
-    background: var(--accent-bg);
-    border-color: var(--blue);
-  }
-
-  .btn.active {
-    background: var(--navy);
-    color: #ffffff;
-    border-color: var(--navy);
-  }
-
-  .btn-print {
-    background: var(--blue);
-    color: #ffffff;
-    border-color: var(--blue);
-  }
-
-  .btn-print:hover {
-    background: #1e40af;
-  }
-
-  /* Header */
-  .header {
-    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
-    color: #ffffff;
-    padding: 28px 28px 24px;
-  }
-
-  .header h1 {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 6px;
-  }
-
-  .role-line {
-    font-size: 14px;
-    color: #dbeafe;
-    margin-bottom: 14px;
-    font-weight: 500;
-  }
-
-  .contact-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    font-size: 13px;
-    color: #f8fafc;
-  }
-
-  .contact-grid a {
-    color: #93c5fd;
-    text-decoration: none;
-  }
-
-  .contact-grid a:hover {
-    text-decoration: underline;
-  }
-
-  /* Body */
-  .content {
-    padding: 24px 28px 32px;
-  }
-
-  .section {
-    margin-bottom: 24px;
-  }
-
-  .section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    border-bottom: 2px solid var(--navy);
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-  }
-
-  .section-title .en {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--navy);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .section-title .zh {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--blue);
-  }
-
-  .bilingual-block p + p,
-  .bilingual-block ul + p {
-    margin-top: 6px;
-  }
-
-  .zh-text {
-    color: #475569;
-    font-size: 13.5px;
-  }
-
-  .item {
-    margin-bottom: 16px;
-    padding-left: 12px;
-    border-left: 3px solid #bfdbfe;
-  }
-
-  .item-head {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-
-  .item-role {
-    font-weight: 700;
-    color: var(--navy);
-    font-size: 14.5px;
-  }
-
-  .item-meta {
-    font-size: 12.5px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  ul {
-    margin-left: 18px;
-    margin-top: 4px;
-  }
-
-  li {
-    margin-bottom: 5px;
-    font-size: 13.8px;
-  }
-
-  .card-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
-  }
-
-  .skill-tag {
-    background: var(--accent-bg);
-    color: var(--navy);
-    border: 1px solid #bfdbfe;
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  /* Language visibility modes */
-  body.mode-en .zh-only,
-  body.mode-en .zh-text,
-  body.mode-en .section-title .zh {
-    display: none;
-  }
-
-  body.mode-zh .en-only,
-  body.mode-zh .en-text,
-  body.mode-zh .section-title .en {
-    display: none;
-  }
-
-  @media print {
-    body {
-      background: #ffffff;
-      padding: 0;
-    }
-    .toolbar {
-      display: none;
-    }
-    .cv-wrapper {
-      box-shadow: none;
-      border: none;
-      border-radius: 0;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .header, .content {
-      padding: 18px 16px;
-    }
-    .header h1 {
-      font-size: 22px;
-    }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahidul Islam（晏桁） — Bilingual CV / 个人简历</title>
+  <meta name="description" content="Executive bilingual curriculum vitae for Shahidul Islam (晏桁) — Logistics & Sales Coordinator, Section Manager, and Chinese–English Bilingual Specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body class="mode-both">
-  <div class="cv-wrapper">
-    <div class="toolbar">
-      <div class="lang-group">
-        <button class="btn active" id="btn-both" onclick="setMode('both')">Bilingual / 中英双语</button>
-        <button class="btn" id="btn-en" onclick="setMode('en')">English</button>
-        <button class="btn" id="btn-zh" onclick="setMode('zh')">中文</button>
+  <div class="toolbar" role="region" aria-label="Document Controls">
+    <div class="toolbar-inner">
+      <div class="segmented" role="group" aria-label="Language Mode">
+        <button type="button" class="lang-btn active" id="btn-both" onclick="setMode('both')">Bilingual / 中英双语</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setMode('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-zh" onclick="setMode('zh')">中文</button>
       </div>
-      <button class="btn btn-print" onclick="window.print()">Save / Print PDF</button>
+
+      <button type="button" class="btn-download" id="btn-download" onclick="window.print()" aria-label="Download PDF" title="Download PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </button>
     </div>
+  </div>
 
-    <header class="header">
-      <h1>Shahidul Islam（晏桁）</h1>
-      <div class="role-line">
-        <span class="en-text">Logistics &amp; Sales Coordinator | Section Manager | Chinese–English Bilingual Specialist</span>
-        <span class="zh-text"> · 物流客服与销售协调 | 部门经理 | 中英双语专员</span>
-      </div>
-      <div class="contact-grid">
-        <span>📱 WhatsApp: <a href="https://wa.me/8801714151065">+880 1714 151065</a></span>
-        <span>🗨️ WeChat / 微信: <strong>SIRONYBD</strong></span>
-        <span>📧 Email / 邮箱: <a href="mailto:sirony15@gmail.com">sirony15@gmail.com</a></span>
-        <span>🌐 Facebook: <a href="https://www.facebook.com/Sirony15" target="_blank">Sirony15</a></span>
-        <span>📍 Dubai, UAE · Bangladesh · China</span>
-      </div>
-    </header>
-
-    <main class="content">
-      <!-- PROFESSIONAL SUMMARY -->
-      <section class="section">
-        <div class="section-title">
-          <span class="en">Professional Summary</span>
-          <span class="zh">职业概述</span>
-        </div>
-        <div class="bilingual-block">
-          <p class="en-text">
-            Multilingual business professional with 5+ years of experience across the UAE, China, Thailand, and Bangladesh in international logistics, customer service, sales, client relations, and Chinese–English interpretation. Experienced in managing complex shipping workflows, supporting Chinese investors, leading digital media/IT setup, and coordinating multicultural teams, backed by an academic foundation in software engineering and computer science.
-          </p>
-          <p class="zh-text">
-            拥有超过5年阿联酋、中国、泰国及孟加拉国多元化工作经验的多语种专业人士，专长包括国际货运运营、客户服务、销售协调、客户关系管理及中英口译。擅长处理复杂物流流程、协助中国投资者开拓市场、搭建数字媒体与IT基础设施，并协调多元文化团队，具备软件工程与计算机科学学术背景。
-          </p>
-        </div>
-      </section>
-
-      <!-- WORK EXPERIENCE -->
-      <section class="section">
-        <div class="section-title">
-          <span class="en">Work Experience</span>
-          <span class="zh">工作经历</span>
+  <div class="page-shell">
+    <article class="cv-sheet">
+      <header class="cv-header">
+        <div class="header-top">
+          <h1 class="cv-name">
+            <span class="en-only">Shahidul Islam</span>
+            <span class="zh-only">晏桁（Shahidul Islam）</span>
+            <span class="both-only">Shahidul Islam（晏桁）</span>
+          </h1>
+          <div class="cv-headline">
+            <span class="en-line">Logistics &amp; Sales Coordinator · Section Manager · Chinese–English Bilingual Specialist</span>
+            <span class="zh-line">物流客服与销售协调 · 部门经理 · 中英双语专员</span>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">MetcoTrans (METCO Trans FZE) — Customer Service &amp; Sales</span>
-              <span class="zh-text"> · 客户服务与销售</span>
+        <div class="contact-strip">
+          <div class="contact-item">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value"><a href="https://wa.me/8801714151065">+880 1714 151065</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">
+              <span class="en-only">WeChat</span>
+              <span class="zh-only">微信</span>
+              <span class="both-only">WeChat / 微信</span>
+            </span>
+            <span class="contact-value">
+              <button type="button" class="copy-btn" id="wechat-copy-btn" onclick="copyWeChat()" aria-label="Copy WeChat ID SIRONYBD" title="Copy WeChat ID">
+                <span>SIRONYBD</span>
+                <svg id="wechat-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="copy-feedback" id="wechat-copy-feedback" hidden>
+                  <span class="en-only">Copied</span>
+                  <span class="zh-only">已复制</span>
+                  <span class="both-only">Copied</span>
+                </span>
+              </button>
+            </span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">
+              <span class="en-only">Email</span>
+              <span class="zh-only">邮箱</span>
+              <span class="both-only">Email / 邮箱</span>
+            </span>
+            <span class="contact-value"><a href="mailto:sirony15@gmail.com">sirony15@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Facebook</span>
+            <span class="contact-value"><a href="https://www.facebook.com/Sirony15" target="_blank" rel="noopener noreferrer">Sirony15</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">
+              <span class="en-only">Regions</span>
+              <span class="zh-only">常驻与业务地区</span>
+              <span class="both-only">Regions / 地区</span>
+            </span>
+            <span class="contact-value">
+              <span class="en-only">Dubai, UAE · Bangladesh · China</span>
+              <span class="zh-only">阿联酋迪拜 · 孟加拉国 · 中国</span>
+              <span class="both-only">Dubai, UAE · Bangladesh · China</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main class="cv-body">
+        <!-- PROFESSIONAL SUMMARY -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="sec-en">Professional Summary</h2>
+            <span class="sec-zh">职业概述</span>
+          </div>
+          <div class="summary-block">
+            <p class="en-block">
+              Multilingual business professional with 5+ years of experience across the UAE, China, Thailand, and Bangladesh in international logistics, customer service, sales, client relations, and Chinese–English interpretation. Experienced in managing complex shipping workflows, supporting Chinese investors, leading digital media and IT setup, and coordinating multicultural teams, backed by an academic foundation in software engineering and computer science.
+            </p>
+            <p class="zh-block">
+              拥有超过5年阿联酋、中国、泰国及孟加拉国多元化工作经验的多语种专业人士，专长涵盖国际货运运营、客户服务、销售协调、客户关系管理及中英口译。擅长处理复杂物流流程、协助中国投资者开拓市场、搭建数字媒体与IT基础设施，并协调多元文化团队，具备软件工程与计算机科学学术背景。
+            </p>
+          </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="sec-en">Work Experience</h2>
+            <span class="sec-zh">工作经历</span>
+          </div>
+
+          <div class="exp-list">
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">MetcoTrans (METCO Trans FZE) — <span class="exp-role-sub">Customer Service &amp; Sales</span></span>
+                  <span class="zh-only">MetcoTrans (METCO Trans FZE) — <span class="exp-role-sub">客户服务与销售</span></span>
+                  <span class="both-only">MetcoTrans (METCO Trans FZE) — <span class="exp-role-sub">Customer Service &amp; Sales · 客户服务与销售</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Dubai, UAE · Oct 2024 – Present</span>
+                  <span class="zh-only">阿联酋迪拜 · 2024年10月 – 至今</span>
+                  <span class="both-only">Dubai, UAE · Oct 2024 – Present (2024年10月 – 至今)</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Manage logistics sales and customer service for international shipments serving Chinese-speaking clients across Middle Eastern (Iraq, Oman, Saudi Arabia), UAE, US, and Canadian destinations.</span>
+                  <span class="zh-sub">负责面向中文客户的国际货运销售与客服，目的地涵盖中东（伊拉克、阿曼、沙特）、阿联酋、美国及加拿大。</span>
+                </li>
+                <li>
+                  <span class="en-block">Handle duty-paid, levy-exempt, and door-to-door shipments (such as Dubai-to-Iraq deliveries), coordinate customs clearance and shipping schedules, track cargo end-to-end, and resolve issues proactively.</span>
+                  <span class="zh-sub">处理交税货物、免税货物及门到门运输（如迪拜至伊拉克货运），协调清关与运输安排，全程跟踪货运进度并主动解决问题，维护长期客户关系。</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">Freelance — <span class="exp-role-sub">Chinese–English Interpreter &amp; Tour Guide</span></span>
+                  <span class="zh-only">自由职业 — <span class="exp-role-sub">中英口译员与商务导游</span></span>
+                  <span class="both-only">Freelance — <span class="exp-role-sub">Chinese–English Interpreter &amp; Tour Guide · 中英口译员与商务导游</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Dubai, UAE · Jul 2024 – Sep 2024</span>
+                  <span class="zh-only">阿联酋迪拜 · 2024年7月 – 2024年9月</span>
+                  <span class="both-only">Dubai, UAE · Jul 2024 – Sep 2024 (2024年7月 – 2024年9月)</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Provided Chinese–English interpretation, local orientation, visa/housing/resource assistance, and market research support for visiting clients and new Chinese investors in Dubai.</span>
+                  <span class="zh-sub">提供专业中英口译与本地导游服务，协助办理签证、租房、对接本地资源，并帮助中国新投资者开展市场调研与商务对接。</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">AIGC Media Digital Marketing L.L.C — <span class="exp-role-sub">Section Manager</span></span>
+                  <span class="zh-only">AIGC Media Digital Marketing L.L.C — <span class="exp-role-sub">部门经理</span></span>
+                  <span class="both-only">AIGC Media Digital Marketing L.L.C — <span class="exp-role-sub">Section Manager · 部门经理</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Dubai, UAE · Mar 2024 – Jun 2024</span>
+                  <span class="zh-only">阿联酋迪拜 · 2024年3月 – 2024年6月</span>
+                  <span class="both-only">Dubai, UAE · Mar 2024 – Jun 2024 (2024年3月 – 2024年6月)</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Supported Dubai company setup, recruited and interviewed candidates (30+ candidates in a single day for content/video roles), managed video and social media operations, and led IT infrastructure, domain, and computer setup.</span>
+                  <span class="zh-sub">参与迪拜公司筹建，负责视频制作、社交媒体运营及招聘面试（单日面试超30名候选人），并牵头搭建IT基础设施、域名及员工电脑设备。</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">Hongwei Telecom Co., Ltd. — <span class="exp-role-sub">Translator &amp; Sales Executive</span></span>
+                  <span class="zh-only">Hongwei Telecom Co., Ltd. — <span class="exp-role-sub">翻译兼销售专员</span></span>
+                  <span class="both-only">Hongwei Telecom Co., Ltd. — <span class="exp-role-sub">Translator &amp; Sales Executive · 翻译兼销售专员</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Dubai, UAE · Jun 2023 – Feb 2024</span>
+                  <span class="zh-only">阿联酋迪拜 · 2023年6月 – 2024年2月</span>
+                  <span class="both-only">Dubai, UAE · Jun 2023 – Feb 2024 (2023年6月 – 2024年2月)</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Helped establish the Dubai branch, sourced logistics partners for multiple countries, managed CIF and FOB orders and inventory release documents, negotiated commercial terms, and sold iPhone, iPad, iMac, OPPO, OnePlus, and Xiaomi devices—reaching 10,000+ units and AED 10 million in peak monthly sales.</span>
+                  <span class="zh-sub">协助开设迪拜分公司并对接多国物流服务，处理CIF和FOB订单及库存放行文件，协助商务谈判，销售iPhone、iPad、iMac、OPPO、OnePlus及小米等产品，高峰月销量超1万台、销售额超1,000万迪拉姆。</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">Bangkok Translations — <span class="exp-role-sub">Chinese Interpreter</span></span>
+                  <span class="zh-only">曼谷翻译公司 (Bangkok Translations) — <span class="exp-role-sub">中文口译员</span></span>
+                  <span class="both-only">Bangkok Translations — <span class="exp-role-sub">Chinese Interpreter · 中文口译员</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Bangkok, Thailand · Dec 2022 – Feb 2023</span>
+                  <span class="zh-only">泰国曼谷 · 2022年12月 – 2023年2月</span>
+                  <span class="both-only">Bangkok, Thailand · Dec 2022 – Feb 2023 (2022年12月 – 2023年2月)</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Interpreted business meetings between Chinese and foreign companies (up to 6 meetings in a busy day), organized meeting records, and translated contracts and legal documents.</span>
+                  <span class="zh-sub">负责中外商务会议口译（繁忙单日高达6场），整理会议文件，并承担合同及法律文件翻译。</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-head">
+                <div class="exp-title-group">
+                  <span class="en-only">Nanjing Forestry University &amp; Changzhou Institute of Technology — <span class="exp-role-sub">Student Leadership &amp; Class Assistant</span></span>
+                  <span class="zh-only">南京林业大学与常州工学院 — <span class="exp-role-sub">学生干部与班级助理</span></span>
+                  <span class="both-only">Nanjing Forestry University &amp; Changzhou Institute of Technology — <span class="exp-role-sub">Student Leadership &amp; Class Assistant · 学生干部与班级助理</span></span>
+                </div>
+                <div class="exp-meta">
+                  <span class="en-only">Jiangsu, China · 2019 – 2022</span>
+                  <span class="zh-only">中国江苏 · 2019年 – 2022年</span>
+                  <span class="both-only">Jiangsu, China · 2019 – 2022</span>
+                </div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  <span class="en-block">Led Student Union Practice Department events (up to 300+ participants) at Nanjing Forestry University, and served as Class Assistant for 39 exchange students at Changzhou Institute of Technology (translation, admin/visa paperwork, and HSK 1–2 support).</span>
+                  <span class="zh-sub">担任南京林业大学国际教育学院学生会实践部部长（单月多场活动，最高超300人参与），并曾任常州工学院39名非洲交换生班级助理，负责中英翻译、行政与签证文件及HSK 1–2基础中文教学。</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="sec-en">Education</h2>
+            <span class="sec-zh">教育背景</span>
+          </div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-degree">
+                <span class="en-block"><strong>MSc in Software Engineering</strong> (Sep 2022 – Jun 2025)</span>
+                <span class="zh-sub"><strong>软件工程硕士</strong>（2022.09 – 2025.06）</span>
+              </div>
+              <div class="edu-school">
+                <span class="en-only">Nanjing Forestry University, China</span>
+                <span class="zh-only">南京林业大学（中国）</span>
+                <span class="both-only">Nanjing Forestry University, China · 南京林业大学</span>
+              </div>
             </div>
-            <div class="item-meta">Dubai, UAE | Oct 2024 – Present (2024年10月 – 至今)</div>
-          </div>
-          <ul>
-            <li>
-              <span class="en-text">Manage logistics sales and customer service for international shipments serving Chinese-speaking clients across Middle Eastern (including Iraq, Oman, Saudi Arabia), UAE, US, and Canadian destinations.</span>
-              <div class="zh-text">负责面向中文客户的国际货运销售与客服，目的地涵盖中东（伊拉克、阿曼、沙特）、阿联酋、美国及加拿大。</div>
-            </li>
-            <li>
-              <span class="en-text">Handle duty-paid, levy-exempt, and door-to-door shipments (such as Dubai-to-Iraq deliveries), coordinate customs clearance and shipping schedules, track cargo end-to-end, and resolve issues proactively.</span>
-              <div class="zh-text">处理交税货物、免税货物及门到门运输（如迪拜至伊拉克货运），协调清关与运输安排，全程跟踪货运进度并主动解决问题，维护长期客户关系。</div>
-            </li>
-          </ul>
-        </div>
 
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">Freelance — Chinese–English Interpreter &amp; Tour Guide</span>
-              <span class="zh-text"> · 自由职业：中英口译员与导游</span>
+            <div class="edu-item">
+              <div class="edu-degree">
+                <span class="en-block"><strong>BSc in Computer Science &amp; Engineering</strong> (Sep 2020 – Jun 2022)</span>
+                <span class="zh-sub"><strong>计算机科学与技术学士</strong>（2020.09 – 2022.06）</span>
+              </div>
+              <div class="edu-school">
+                <span class="en-only">Nanjing Forestry University, China</span>
+                <span class="zh-only">南京林业大学（中国）</span>
+                <span class="both-only">Nanjing Forestry University, China · 南京林业大学</span>
+              </div>
             </div>
-            <div class="item-meta">Dubai, UAE | Jul 2024 – Sep 2024 (2024年7月 – 2024年9月)</div>
-          </div>
-          <ul>
-            <li>
-              <span class="en-text">Provided Chinese–English interpretation, local orientation, visa/housing/resource assistance, and market research support for visiting clients and new Chinese investors in Dubai.</span>
-              <div class="zh-text">提供专业中英口译与本地导游服务，协助办理签证、租房、对接本地资源，并帮助中国新投资者开展市场调研与商务对接。</div>
-            </li>
-          </ul>
-        </div>
 
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">AIGC Media Digital Marketing L.L.C — Section Manager</span>
-              <span class="zh-text"> · 部门经理</span>
+            <div class="edu-item">
+              <div class="edu-degree">
+                <span class="en-block"><strong>Diploma in Information Security Management</strong> (Sep 2017 – Jun 2020)</span>
+                <span class="zh-sub"><strong>信息安全管理专科</strong>（2017.09 – 2020.06）</span>
+              </div>
+              <div class="edu-school">
+                <span class="en-only">Changzhou Institute of Mechatronic Technology, China</span>
+                <span class="zh-only">常州机电职业技术学院（中国）</span>
+                <span class="both-only">Changzhou Institute of Mechatronic Technology · 常州机电职业技术学院</span>
+              </div>
             </div>
-            <div class="item-meta">Dubai, UAE | Mar 2024 – Jun 2024 (2024年3月 – 2024年6月)</div>
-          </div>
-          <ul>
-            <li>
-              <span class="en-text">Supported Dubai company setup, recruited and interviewed candidates (30+ candidates in a single day for content/video roles), managed video and social media operations, and led IT infrastructure, domain, and computer setup.</span>
-              <div class="zh-text">参与迪拜公司筹建，负责视频制作、社交媒体运营及招聘面试（单日面试超30名候选人），并牵头搭建IT基础设施、域名及员工电脑设备。</div>
-            </li>
-          </ul>
-        </div>
 
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">Hongwei Telecom Co., Ltd. — Translator &amp; Sales Executive</span>
-              <span class="zh-text"> · 翻译兼销售专员</span>
+            <div class="edu-item">
+              <div class="edu-degree">
+                <span class="en-block"><strong>Diploma in Computer Engineering</strong> (Jan 2014 – Sep 2017)</span>
+                <span class="zh-sub"><strong>计算机工程专科</strong>（2014.01 – 2017.09）</span>
+              </div>
+              <div class="edu-school">
+                <span class="en-only">Khulna Polytechnic Institute, Bangladesh</span>
+                <span class="zh-only">库尔纳理工学院（孟加拉国）</span>
+                <span class="both-only">Khulna Polytechnic Institute, Bangladesh · 库尔纳理工学院</span>
+              </div>
             </div>
-            <div class="item-meta">Dubai, UAE | Jun 2023 – Feb 2024 (2023年6月 – 2024年2月)</div>
           </div>
-          <ul>
-            <li>
-              <span class="en-text">Helped establish the Dubai branch, sourced logistics partners for multiple countries, managed CIF and FOB orders and inventory release documents, negotiated commercial terms, and sold iPhone, iPad, iMac, OPPO, OnePlus, and Xiaomi devices—reaching 10,000+ units and AED 10 million in peak monthly sales.</span>
-              <div class="zh-text">协助开设迪拜分公司并对接多国物流服务，处理CIF和FOB订单及库存放行文件，协助商务谈判，销售iPhone、iPad、iMac、OPPO、OnePlus及小米等产品，高峰月销量超1万台、销售额超1,000万迪拉姆。</div>
+        </section>
+
+        <!-- LANGUAGES -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="sec-en">Languages</h2>
+            <span class="sec-zh">语言能力</span>
+          </div>
+          <ul class="lang-list">
+            <li class="lang-row">
+              <span class="lang-name">
+                <span class="en-only">Mandarin Chinese</span>
+                <span class="zh-only">汉语（普通话）</span>
+                <span class="both-only">Mandarin Chinese · 汉语</span>
+              </span>
+              <span class="lang-level">
+                <span class="en-only">Fluent (HSK Level 6)</span>
+                <span class="zh-only">流利（HSK 6级）</span>
+                <span class="both-only">Fluent (HSK 6) · 流利</span>
+              </span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-name">
+                <span class="en-only">English</span>
+                <span class="zh-only">英语</span>
+                <span class="both-only">English · 英语</span>
+              </span>
+              <span class="lang-level">
+                <span class="en-only">Fluent</span>
+                <span class="zh-only">流利</span>
+                <span class="both-only">Fluent · 流利</span>
+              </span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-name">
+                <span class="en-only">Bangla</span>
+                <span class="zh-only">孟加拉语</span>
+                <span class="both-only">Bangla · 孟加拉语</span>
+              </span>
+              <span class="lang-level">
+                <span class="en-only">Native</span>
+                <span class="zh-only">母语</span>
+                <span class="both-only">Native · 母语</span>
+              </span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-name">
+                <span class="en-only">Hindi &amp; Urdu</span>
+                <span class="zh-only">印地语、乌尔都语</span>
+                <span class="both-only">Hindi &amp; Urdu · 印地语/乌尔都语</span>
+              </span>
+              <span class="lang-level">
+                <span class="en-only">Conversational</span>
+                <span class="zh-only">良好听说</span>
+                <span class="both-only">Conversational · 良好听说</span>
+              </span>
             </li>
           </ul>
-        </div>
+        </section>
 
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">Bangkok Translations — Chinese Interpreter</span>
-              <span class="zh-text"> · 曼谷翻译公司 — 中文口译员</span>
+        <!-- CORE COMPETENCIES -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="sec-en">Core Competencies</h2>
+            <span class="sec-zh">核心技能</span>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-entry">
+              <span class="en-block">Sales &amp; Commercial Negotiation</span>
+              <span class="zh-sub">销售与商务谈判</span>
             </div>
-            <div class="item-meta">Bangkok, Thailand | Dec 2022 – Feb 2023 (2022年12月 – 2023年2月)</div>
-          </div>
-          <ul>
-            <li>
-              <span class="en-text">Interpreted business meetings between Chinese and foreign companies (up to 6 meetings in a busy day), organized meeting records, and translated contracts and legal documents.</span>
-              <div class="zh-text">负责中外商务会议口译（繁忙单日高达6场），整理会议文件，并承担合同及法律文件翻译。</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="item">
-          <div class="item-head">
-            <div class="item-role">
-              <span class="en-text">Nanjing Forestry University &amp; Changzhou Institute of Technology — Student Leadership &amp; Class Assistant</span>
-              <span class="zh-text"> · 南京林业大学与常州工学院 — 学生干部与班级助理</span>
+            <div class="skill-entry">
+              <span class="en-block">CIF / FOB &amp; Customs Coordination</span>
+              <span class="zh-sub">CIF/FOB 与清关协调</span>
             </div>
-            <div class="item-meta">Jiangsu, China | 2019 – 2022</div>
+            <div class="skill-entry">
+              <span class="en-block">International Logistics &amp; Client Service</span>
+              <span class="zh-sub">国际物流与客户服务</span>
+            </div>
+            <div class="skill-entry">
+              <span class="en-block">Chinese–English Interpretation</span>
+              <span class="zh-sub">中英口译与跨文化沟通</span>
+            </div>
+            <div class="skill-entry">
+              <span class="en-block">Team Leadership &amp; Recruitment</span>
+              <span class="zh-sub">团队管理与招聘协调</span>
+            </div>
+            <div class="skill-entry">
+              <span class="en-block">IT, Web &amp; Digital Media Setup</span>
+              <span class="zh-sub">IT、网站与数字媒体搭建</span>
+            </div>
           </div>
-          <ul>
-            <li>
-              <span class="en-text">Led Student Union Practice Department events (up to 300+ participants) at Nanjing Forestry University, and served as Class Assistant for 39 exchange students at Changzhou Institute of Technology (translation, admin/visa paperwork, and HSK 1–2 support).</span>
-              <div class="zh-text">担任南京林业大学国际教育学院学生会实践部部长（单月多场活动，最高超300人参与），并曾任常州工学院39名非洲交换生班级助理，负责中英翻译、行政与签证文件及HSK 1–2基础中文教学。</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- EDUCATION -->
-      <section class="section">
-        <div class="section-title">
-          <span class="en">Education</span>
-          <span class="zh">教育背景</span>
-        </div>
-        <div class="card-box">
-          <ul>
-            <li>
-              <span class="en-text"><strong>MSc in Software Engineering</strong> (Sep 2022 – Jun 2025) &amp; <strong>BSc in Computer Science &amp; Engineering</strong> (Sep 2020 – Jun 2022) — Nanjing Forestry University, China</span>
-              <div class="zh-text">南京林业大学：软件工程硕士（2022.09–2025.06）、计算机科学与技术学士（2020.09–2022.06）</div>
-            </li>
-            <li>
-              <span class="en-text"><strong>Diploma in Information Security Management</strong> (Sep 2017 – Jun 2020) — Changzhou Institute of Mechatronic Technology, China</span>
-              <div class="zh-text">常州机电职业技术学院：信息安全管理专科（2017.09–2020.06）</div>
-            </li>
-            <li>
-              <span class="en-text"><strong>Diploma in Computer Engineering</strong> (Jan 2014 – Sep 2017) — Khulna Polytechnic Institute, Bangladesh</span>
-              <div class="zh-text">库尔纳理工学院（孟加拉国）：计算机工程专科（2014.01–2017.09）</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- LANGUAGES -->
-      <section class="section">
-        <div class="section-title">
-          <span class="en">Languages</span>
-          <span class="zh">语言能力</span>
-        </div>
-        <div class="card-box">
-          <ul>
-            <li>
-              <span class="en-text"><strong>Mandarin Chinese:</strong> Fluent (HSK Level 6)</span>
-              <div class="zh-text">汉语：流利（HSK 6级）</div>
-            </li>
-            <li>
-              <span class="en-text"><strong>English:</strong> Fluent</span>
-              <div class="zh-text">英语：流利</div>
-            </li>
-            <li>
-              <span class="en-text"><strong>Bangla:</strong> Native</span>
-              <div class="zh-text">孟加拉语：母语</div>
-            </li>
-            <li>
-              <span class="en-text"><strong>Hindi &amp; Urdu:</strong> Conversational / Upper-Intermediate</span>
-              <div class="zh-text">印地语、乌尔都语：良好听说</div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- CORE SKILLS -->
-      <section class="section">
-        <div class="section-title">
-          <span class="en">Core Skills</span>
-          <span class="zh">核心技能</span>
-        </div>
-        <div class="card-box">
-          <div class="skill-tags">
-            <span class="skill-tag"><span class="en-text">Sales &amp; Negotiation</span><span class="zh-text"> · 销售与商务谈判</span></span>
-            <span class="skill-tag"><span class="en-text">CIF / FOB &amp; Customs Coordination</span><span class="zh-text"> · CIF/FOB与清关协调</span></span>
-            <span class="skill-tag"><span class="en-text">International Logistics &amp; Client Service</span><span class="zh-text"> · 国际物流与客户服务</span></span>
-            <span class="skill-tag"><span class="en-text">Chinese–English Interpretation</span><span class="zh-text"> · 中英口译与跨文化沟通</span></span>
-            <span class="skill-tag"><span class="en-text">Team Leadership &amp; Recruitment</span><span class="zh-text"> · 团队管理与招聘协调</span></span>
-            <span class="skill-tag"><span class="en-text">IT, Web &amp; Digital Media Setup</span><span class="zh-text"> · IT、网站与数字媒体搭建</span></span>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </article>
   </div>
 
   <script>
     function setMode(mode) {
       document.body.className = "mode-" + mode;
+      document.documentElement.lang = mode === "zh" ? "zh-CN" : "en";
+
+      const titles = {
+        both: "Shahidul Islam（晏桁） — Bilingual CV / 个人简历",
+        en: "Shahidul Islam — Executive CV",
+        zh: "晏桁 (Shahidul Islam) — 个人简历"
+      };
+      document.title = titles[mode] || titles.both;
+
+      const downloadBtn = document.getElementById("btn-download");
+      const downloadLabel = mode === "zh" ? "下载 PDF" : "Download PDF";
+      downloadBtn.setAttribute("aria-label", downloadLabel);
+      downloadBtn.setAttribute("title", downloadLabel);
+
       document.getElementById("btn-both").classList.toggle("active", mode === "both");
       document.getElementById("btn-en").classList.toggle("active", mode === "en");
       document.getElementById("btn-zh").classList.toggle("active", mode === "zh");
+    }
+
+    let copyTimer = null;
+
+    function copyWeChat() {
+      const wechatId = "SIRONYBD";
+      const feedback = document.getElementById("wechat-copy-feedback");
+      const copyIcon = document.getElementById("wechat-copy-icon");
+
+      const showCopiedState = () => {
+        if (copyTimer) {
+          clearTimeout(copyTimer);
+        }
+        copyIcon.setAttribute("hidden", "");
+        feedback.removeAttribute("hidden");
+        copyTimer = setTimeout(() => {
+          feedback.setAttribute("hidden", "");
+          copyIcon.removeAttribute("hidden");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(wechatId).then(showCopiedState).catch(() => {
+          fallbackCopyText(wechatId, showCopiedState);
+        });
+      } else {
+        fallbackCopyText(wechatId, showCopiedState);
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        if (document.execCommand("copy")) {
+          onSuccess();
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
   </script>
 </body>
